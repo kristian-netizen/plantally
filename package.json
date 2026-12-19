@@ -4,7 +4,8 @@
   "description": "Free, open-source construction takeoff engine: a Node CLI and MCP server for quantity takeoff from PDF drawings, scans and DXF files (scale, lengths, areas, symbol counts, Excel and CSV export, markups that open in Bluebeam). Runs locally. Browser app: https://pdf2takeoff.com",
   "type": "module",
   "bin": {
-    "pdf2takeoff": "bin/pdf2takeoff.js"
+    "pdf2takeoff": "bin/pdf2takeoff.js",
+    "plantally": "bin/pdf2takeoff.js"
   },
   "files": [
     "bin",
@@ -17,7 +18,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "typecheck:engine": "tsc --noEmit -p src/engine && node scripts/check-engine.mjs && node scripts/run-checks.mjs scripts/check-fill.mjs scripts/check-detector.mjs scripts/check-detector-node.mjs scripts/check-ocr.mjs scripts/check-scale.mjs scripts/check-dimensions.mjs scripts/check-cad-layers.mjs scripts/check-templates.mjs scripts/check-wall-runs.mjs scripts/check-vector.mjs scripts/check-raster-input.mjs scripts/check-inputs.mjs scripts/check-export.mjs scripts/check-scan.mjs scripts/check-openings.mjs scripts/check-scaled-bench.mjs scripts/check-inventory.mjs",
+    "typecheck:engine": "tsc --noEmit -p src/engine && node scripts/check-engine.mjs && node scripts/run-checks.mjs scripts/check-fill.mjs scripts/check-detector.mjs scripts/check-detector-node.mjs scripts/check-ocr.mjs scripts/check-scale.mjs scripts/check-dimensions.mjs scripts/check-cad-layers.mjs scripts/check-templates.mjs scripts/check-wall-runs.mjs scripts/check-vector.mjs scripts/check-raster-input.mjs scripts/check-inputs.mjs scripts/check-export.mjs scripts/check-scan.mjs scripts/check-openings.mjs scripts/check-scaled-bench.mjs scripts/check-inventory.mjs scripts/check-estimate.mjs",
     "build": "npm run typecheck:engine && tsc --noEmit && vite build",
     "build:node": "tsc -p tsconfig.node.json",
     "prepack": "npm run build:node",

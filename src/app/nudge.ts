@@ -25,7 +25,8 @@ const write = (key: string, value: number): void => {
   }
 };
 
-const quiet = (): boolean => document.body.classList.contains('demo') || document.body.classList.contains('landing');
+// PlanTally: the upstream sign-up and "talk to Flowtivity" prompts are switched off
+const quiet = (): boolean => true;
 
 let card: HTMLElement | null = null;
 

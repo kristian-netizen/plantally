@@ -1,0 +1,20 @@
+# PlanTally estimate spec. Run: plantally estimate examples/estimate/estimate.yaml -o out
+# (or let Claude call the "estimate" MCP tool with the same fields)
+business: {name: Example Fitouts Pty Ltd, abn: "00 000 000 000", address: Perth WA, email: quotes@example.com.au}
+customer: {name: Sample Customer}
+job: {name: Sample floor plan - office and meeting room, reference: Q-0001, date: 19/12/2026, valid_days: 30}
+rates_file: rates.csv          # code, description, unit, rate (ex GST), trade, waste_pct
+markup_pct: 15                 # added to every rate
+deposit_pct: 30                # GST defaults to 10%
+lines:
+  - {code: CARPET, quantity: 31.04, source: "sample-floor-plan.pdf p1, magic fill, office"}
+  - {code: VINYL, quantity: 62.63, source: "sample-floor-plan.pdf p1, magic fill, meeting room"}
+  - {code: PAINT, quantity: 12.0, source: "sample-floor-plan.pdf p1, external wall"}
+  - {code: DL100, quantity: 8, source: "lighting note: DL-100 downlights (8 no.)"}
+  - {description: Make good after removal of old lights, kind: allowance, rate: 350, unit: item, section: Electrical}
+# measured straight from an annotated PDF instead of typed quantities:
+# takeoff: {pdf: marked-up.pdf, scale: "1:100", map: [{label: Office floor, code: CARPET}]}
+assumptions: [Floors clean and level]
+exclusions: [Furniture moves]
+not_in_scope: []
+terms: ["30% deposit to book in, balance on completion"]

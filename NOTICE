@@ -1,0 +1,21 @@
+PlanTally
+Copyright 2026 Scalify Pty Ltd (AI Sesh)
+
+PlanTally is a modified version of pdf2takeoff
+(https://github.com/ajflow/pdf2takeoff), made by Flowtivity (per its README),
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes made in PlanTally (December 2026):
+- src/engine/estimate.ts (new): rate card, waste, markup, GST and deposit
+  in integer cents; bill of quantities lines from measured markups.
+- src/headless/estimate-out.ts (new): bill of quantities (xlsx with live
+  formulas, PDF) and customer quote PDF.
+- src/headless/estimate-run.ts (new): one estimate run shared by the CLI
+  and the MCP server.
+- src/headless/cli.ts (modified): new "estimate" command.
+- src/headless/mcp.ts (modified): new "quantities" and "estimate" tools.
+- scripts/check-estimate.mjs (new), package.json (modified): estimate
+  checks added to typecheck:engine; "plantally" bin alias.
+- index.html, src/app/report.ts, src/app/nudge.ts (modified): PlanTally
+  name, upstream newsletter sign-up and contact prompts switched off.
+- README.md, docs/img, examples/estimate: PlanTally docs and examples.

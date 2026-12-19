@@ -25,6 +25,7 @@ import type { DisplayUnit } from '../engine/units.ts';
 import type { Calibration, Markup } from '../engine/types.ts';
 import { parseSpec, parseScaleSpec, parseRunSpec } from './spec.ts';
 import { PDFDocument } from 'pdf-lib';
+import { runEstimate, loadEstimateSpec, specDir } from './estimate-run.ts';
 
 const HELP = `pdf2takeoff — free, open-source PDF takeoff (Apache-2.0)
 
@@ -84,6 +85,15 @@ Usage:
       PDF2TAKEOFF_AI_KEY for any of them); ollama and lmstudio are local and
       need no key. --items lists the proposals; -o writes them into the PDF
       for review. Accuracy depends on the model — review before trusting.
+  pdf2takeoff estimate <estimate.yaml> [-o out-dir]
+      PlanTally: price a takeoff into a bill of quantities and a quote.
+      The spec names the business, customer, job, the rate card (inline
+      rates and/or rates_file CSV: code, description, unit, rate, trade,
+      waste_pct), markup_pct, gst_pct (default 10), deposit_pct, manual and
+      allowance lines, and optionally takeoff: {pdf, scale, map: [{label,
+      code, section}]} to pull measured quantities from an annotated PDF.
+      Writes estimate.json, boq.xlsx, boq.pdf and quote.pdf; lines that
+      have no rate or the wrong unit are listed as not priced, never guessed.
   pdf2takeoff mcp
       Start the MCP server on stdio (for AI agents; see specs/headless-engine.md).
 
@@ -610,6 +620,27 @@ export async function run(argv: string[]): Promise<void> {
           2,
         ) + '\n',
       );
+      return;
+    }
+    if (cmd === 'estimate') {
+      const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { o: { type: 'string' } } });
+      if (positionals.length !== 1) throw new Error('usage: pdf2takeoff estimate <estimate.yaml> [-o out-dir]');
+      const specPath = positionals[0];
+      const spec = await loadEstimateSpec(specPath);
+      const base = specDir(specPath);
+      let measured;
+      if (spec.takeoff?.pdf) {
+        const pdfPath = spec.takeoff.pdf.startsWith('/') ? spec.takeoff.pdf : join(base, spec.takeoff.pdf);
+        const { doc, markups } = await readMarkupsFromPdf(pdfPath);
+        const calibrations = new Map<number, Calibration>();
+        for (let p = 1; p <= doc.numPages; p++) {
+          const s = spec.takeoff.scales?.[String(p)] ?? spec.takeoff.scale;
+          if (s) calibrations.set(p, { metersPerPt: parseScaleSpec(s), source: `spec scale ${s}` });
+        }
+        measured = { markups, calFor: (m: Markup) => calibrations.get(m.page), sheet: basename(pdfPath) };
+      }
+      const out = values.o ?? join(base, 'estimate-out');
+      process.stdout.write(JSON.stringify(await runEstimate(spec, out, measured, base), null, 2) + '\n');
       return;
     }
     if (cmd === 'mcp') {

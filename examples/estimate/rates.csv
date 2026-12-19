@@ -1,0 +1,5 @@
+code,description,unit,rate,trade,waste_pct
+CARPET,"Commercial carpet tile, supply and lay",m2,68.00,Flooring,8
+VINYL,"Sheet vinyl to meeting room, supply and lay",m2,74.50,Flooring,10
+DL100,"DL-100 LED downlight, supply and install",each,118.00,Electrical,
+PAINT,"Paint external wall, 2 coats",m,22.00,Painting,

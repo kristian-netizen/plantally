@@ -1,3 +1,63 @@
+# PlanTally
+
+**Measure a plan, price it, send the quote.** PlanTally is open-source construction takeoff and pricing for Australian trades, by [AI Sesh](https://www.aisesh.com.au). Open a PDF drawing, set the scale, measure and count, then turn the quantities into a bill of quantities and a customer quote using your own rates. Or hand the whole job to Claude: it opens the plan, checks the scale against the printed dimensions, measures, prices and gives you back a marked-up plan to check.
+
+Runs on your computer. Plans never upload. No account.
+
+![PlanTally landing page](docs/img/landing.png)
+
+## See it
+
+| Measure on the drawing | Quantities, grouped and totalled |
+|---|---|
+| ![Measuring a wall on the sample plan](docs/img/demo-0.png) | ![Takeoff output: wall, floor and downlights](docs/img/demo-1.png) |
+
+| Customer quote (PDF) | Bill of quantities (PDF + Excel) |
+|---|---|
+| ![Quote PDF](docs/img/quote.png) | ![Bill of quantities PDF](docs/img/boq.png) |
+
+## What it does
+
+- **Takeoff:** set the scale (or let it read the scale off the sheet and check it against the printed dimensions), measure lengths, areas, volumes and angles, click inside a room for its area, click one symbol to count every match, compare revisions.
+- **Pricing (new in PlanTally):** your rate card (code, description, unit, rate, trade, waste %), markup, 10% GST and deposit, all calculated in cents so every line adds up to the total. A line with no rate, no quantity, the wrong unit or a page with no scale is listed as not priced, never guessed.
+- **Outputs:** bill of quantities as Excel (live formulas) and PDF, a customer quote PDF, the plan with every measurement marked up (opens in Acrobat and Bluebeam), CSV.
+- **For Claude and other AI agents:** an MCP server with the full takeoff toolset plus `quantities` and `estimate`.
+
+## Use it with Claude
+
+Needs Node 22.13 or newer and git.
+
+```bash
+claude mcp add plantally -- npx -y github:kristian-netizen/plantally mcp
+```
+
+Then ask Claude: *"Open plans.pdf, measure the floor areas on A-101, price them with my rates.csv and make the quote."*
+
+## Use it from the terminal
+
+```bash
+npx github:kristian-netizen/plantally estimate examples/estimate/estimate.yaml -o out
+# writes out/boq.xlsx, out/boq.pdf, out/quote.pdf, out/estimate.json
+```
+
+See [examples/estimate](examples/estimate) for a spec and a rate card.
+
+## Run the app locally
+
+```bash
+npm install
+npm run dev        # opens the takeoff app at http://localhost:5173
+```
+
+## Credits and licence
+
+PlanTally is built on [pdf2takeoff](https://github.com/ajflow/pdf2takeoff) by Flowtivity (Gold Coast), Apache-2.0. AI Sesh added the pricing engine, the bill of quantities and quote outputs, and the `estimate` and `quantities` tools. See [NOTICE](NOTICE) for every change. Licence: Apache-2.0.
+
+---
+
+<details>
+<summary>Upstream pdf2takeoff README</summary>
+
 # pdf2takeoff: free, open-source construction takeoff software
 
 **PDF in, quantities out.**
@@ -289,3 +349,6 @@ terms under *Licensing your contribution*). Trade-specific feature ideas
 ## Licence
 
 [Apache-2.0](LICENSE) © pdf2takeoff contributors
+
+
+</details>

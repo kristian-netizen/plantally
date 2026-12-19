@@ -65,7 +65,7 @@ export async function exportReport(): Promise<void> {
 <body>
 <div class="wrap">
   <header class="doc-head">
-    <span class="brand">pdf2takeoff</span>
+    <span class="brand">PlanTally</span>
     <h1>Quantity report: ${escapeHtml(state.fileName || 'Takeoff')}</h1>
     <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
     <div class="meta" style="width:100%">${date} · ${state.pageCount} sheet${state.pageCount === 1 ? '' : 's'} in set ·
@@ -79,7 +79,7 @@ export async function exportReport(): Promise<void> {
 
   ${sheets.join('\n')}
 
-  <footer>Made with pdf2takeoff.com, free takeoff software by Flowtivity. Generated locally (open source, Apache-2.0); drawings are never uploaded. Verify quantities against the drawing before pricing.</footer>
+  <footer>Made with PlanTally by AI Sesh (built on pdf2takeoff by Flowtivity). Generated locally (open source, Apache-2.0); drawings are never uploaded. Verify quantities against the drawing before pricing.</footer>
 </div>
 </body>
 </html>`;

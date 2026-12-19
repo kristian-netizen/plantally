@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Free construction takeoff software in your browser | pdf2takeoff</title>
+    <title>Free construction takeoff software in your browser | PlanTally</title>
     <meta
       name="description"
       content="Free, open-source construction takeoff software. Measure, count and compare PDF drawings in your browser and export to Excel or Bluebeam. Nothing uploads."
     />
-    <link rel="canonical" href="https://pdf2takeoff.com/" />
+    <link rel="canonical" href="https://github.com/kristian-netizen/plantally" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0A192F" />
-    <meta property="og:title" content="Free construction takeoff software in your browser | pdf2takeoff" />
+    <meta property="og:title" content="Free construction takeoff software in your browser | PlanTally" />
     <meta
       property="og:description"
       content="Free, open-source construction takeoff software. Measure, count and compare PDF drawings in your browser and export to Excel or Bluebeam. Nothing uploads."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://pdf2takeoff.com/" />
+    <meta property="og:url" content="https://github.com/kristian-netizen/plantally" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Free construction takeoff software in your browser | pdf2takeoff" />
+    <meta name="twitter:title" content="Free construction takeoff software in your browser | PlanTally" />
     <meta
       name="twitter:description"
       content="Free, open-source construction takeoff software. Measure, count and compare PDF drawings in your browser and export to Excel or Bluebeam. Nothing uploads."
@@ -29,8 +29,8 @@
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "pdf2takeoff",
-        "url": "https://pdf2takeoff.com/",
+        "name": "PlanTally",
+        "url": "https://github.com/kristian-netizen/plantally",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Any (web browser)",
         "description": "Free, open-source PDF takeoff and markup tool. Calibrate drawing scales (or auto-read them with OCR), measure lengths, areas, perimeters, volumes and angles, auto-count repeated symbols, export quantities to CSV/Excel, and save markups back into the PDF as standard annotations. Runs entirely in the browser; a Node CLI and MCP server let scripts and AI agents run the same takeoffs headlessly. Files are never uploaded.",
@@ -50,7 +50,7 @@
         },
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "dateModified": "2026-10-24",
-        "sameAs": ["https://github.com/ajflow/pdf2takeoff"],
+        "sameAs": ["https://github.com/kristian-netizen/plantally"],
         "featureList": [
           "Open and view construction PDF drawings",
           "Calibrate scale from a known dimension, standard presets, or OCR auto-read",
@@ -72,7 +72,7 @@
         "@type": "HowTo",
         "name": "How to do a takeoff from a PDF drawing for free",
         "totalTime": "PT2M",
-        "tool": [{ "@type": "HowToTool", "name": "pdf2takeoff" }],
+        "tool": [{ "@type": "HowToTool", "name": "PlanTally" }],
         "step": [
           { "@type": "HowToStep", "name": "Open the drawing", "text": "Drop in a PDF or an image. Multi-page sets keep a scale per sheet." },
           { "@type": "HowToStep", "name": "Set the scale", "text": "Click Auto-read to take it from the title block, or draw along a known dimension. Press C." },
@@ -88,13 +88,13 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is pdf2takeoff really free?",
+            "name": "Is PlanTally really free?",
             "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no account, no paid tier and no file limit. It is open source under Apache-2.0, built and maintained by Flowtivity." }
           },
           {
             "@type": "Question",
             "name": "Are my drawings uploaded anywhere?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. pdf2takeoff runs in your browser and processes the PDF on your computer. It works offline once loaded. The only exception is the optional AI count, which sends a page image to the model provider you choose, and only when you ask it to." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. PlanTally runs in your browser and processes the PDF on your computer. It works offline once loaded. The only exception is the optional AI count, which sends a page image to the model provider you choose, and only when you ask it to." }
           },
           {
             "@type": "Question",
@@ -104,7 +104,7 @@
           {
             "@type": "Question",
             "name": "Can AI do my takeoff for me?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Not reliably on its own. The best published model gets 54.3% of floor plan counts exactly right. pdf2takeoff uses AI to propose items you confirm, and flags the ones most likely to be wrong." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Not reliably on its own. The best published model gets 54.3% of floor plan counts exactly right. PlanTally uses AI to propose items you confirm, and flags the ones most likely to be wrong." }
           },
           {
             "@type": "Question",
@@ -123,8 +123,8 @@
           },
           {
             "@type": "Question",
-            "name": "Who makes pdf2takeoff?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Flowtivity, an AI consultancy on the Gold Coast, Australia, that builds practical AI tools for construction and other industries." }
+            "name": "Who makes PlanTally?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AI Sesh. PlanTally is built on PlanTally, the open-source takeoff engine by Flowtivity, and adds pricing: a bill of quantities and a quote PDF." }
           }
         ]
       }
@@ -140,11 +140,11 @@
       <div class="fs-wrap">
         <a class="brand" href="/">
           <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="rgb(17 36 61)" stroke="rgb(79 208 198)" stroke-width="3"/><path d="M19 45 L45 19" stroke="rgb(113 231 222)" stroke-width="4.5" stroke-linecap="round"/><path d="M14 50 l10 -10 M40 24 l10 -10" stroke="rgb(113 231 222)" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="19" cy="45" r="5" fill="rgb(113 231 222)"/><circle cx="45" cy="19" r="5" fill="rgb(113 231 222)"/></svg>
-          pdf2takeoff
-          <span class="by">by Flowtivity</span>
+          PlanTally
+          <span class="by">by AI Sesh</span>
         </a>
         <nav class="nav" aria-label="Main">
-          <a href="#how">How it works</a><a href="#ai">AI and accuracy</a><a href="#agents">For AI agents</a><a href="#benchmarks">Benchmarks</a><a href="#faq">FAQ</a><a href="https://github.com/ajflow/pdf2takeoff">GitHub</a>
+          <a href="#how">How it works</a><a href="#ai">AI and accuracy</a><a href="#agents">For AI agents</a><a href="#benchmarks">Benchmarks</a><a href="#faq">FAQ</a><a href="https://github.com/kristian-netizen/plantally">GitHub</a>
         </nav>
         <button class="btn btn-primary" type="button" id="openBtnHeader">Open a drawing</button>
       </div>
@@ -152,7 +152,7 @@
 
     <div id="shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="pdf2takeoff home">
+      <a class="brand" href="/" aria-label="PlanTally home">
         <svg class="mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="rgb(17 36 61)" stroke="rgb(79 208 198)" stroke-width="3"/><path d="M19 45 L45 19" stroke="rgb(113 231 222)" stroke-width="4.5" stroke-linecap="round"/><path d="M14 50 l10 -10 M40 24 l10 -10" stroke="rgb(113 231 222)" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="19" cy="45" r="5" fill="rgb(113 231 222)"/><circle cx="45" cy="19" r="5" fill="rgb(113 231 222)"/></svg>
       </a>
       <div class="doc">
@@ -354,7 +354,7 @@
                 <div>
                   <p class="eyebrow">Free construction takeoff software</p>
                   <h1 id="hero-title">Measure any PDF drawing. <span class="accent">Upload nothing.</span></h1>
-                  <p class="lead">Measure lengths and areas, count symbols, compare revisions and export to Excel or Bluebeam. pdf2takeoff runs in your browser, so your drawings never leave your computer.</p>
+                  <p class="lead">Measure lengths and areas, count symbols, compare revisions and export to Excel or Bluebeam. PlanTally runs in your browser, so your drawings never leave your computer.</p>
                   <div class="hero-actions">
                     <button class="btn btn-primary" type="button" id="openBtnHeroMain">Open a drawing</button>
                     <a class="textlink" href="#how" id="scrollCue">See how a takeoff works</a>
@@ -392,7 +392,7 @@
               <div class="proof">
                 <div><b>Free, with no limits</b>No account, no paid tier, no file caps.</div>
                 <div><b>Your drawings stay with you</b>Everything runs on your computer. Nothing is uploaded.</div>
-                <div><b>Open source, made in Australia</b>Apache-2.0, built by Flowtivity on the Gold Coast.</div>
+                <div><b>Open source, made in Australia</b>Apache-2.0. Built on pdf2takeoff by Flowtivity, extended by AI Sesh.</div>
               </div>
             </div>
           </div>
@@ -461,7 +461,7 @@
         </div>
         <details class="columns-box" id="columnsBox">
           <summary>Custom columns</summary>
-          <p class="columns-hint">Formulas over each quantity — waste factors, rates. Vars: <code>value</code>, <code>count</code>.</p>
+          <p class="columns-hint">Formulas over each quantity, waste factors, rates. Vars: <code>value</code>, <code>count</code>.</p>
           <div id="columnRows"></div>
           <button class="btn" id="columnAdd" title="Add a computed column (appears in totals and every export)">+ Column</button>
         </details>
@@ -562,9 +562,9 @@
       <section aria-labelledby="what-title">
         <div class="fs-wrap">
           <div class="answer">
-            <h2 id="what-title" class="statement"><span class="dim">What is pdf2takeoff?</span> Takeoff you can check, line by line.</h2>
+            <h2 id="what-title" class="statement"><span class="dim">What is PlanTally?</span> Takeoff you can check, line by line.</h2>
             <div>
-              <p class="lead">pdf2takeoff is free, open-source construction takeoff software. You open a PDF drawing, set the scale, then measure and count straight on the sheet. Every quantity stays on the drawing as a markup you can check, and the whole takeoff exports to Excel, CSV or back into the PDF for Bluebeam.</p>
+              <p class="lead">PlanTally is free, open-source construction takeoff software. You open a PDF drawing, set the scale, then measure and count straight on the sheet. Every quantity stays on the drawing as a markup you can check, and the whole takeoff exports to Excel, CSV or back into the PDF for Bluebeam.</p>
               <ul class="facts">
                 <li>Reads the scale off the title block or a printed dimension</li>
                 <li>One click fills a room's area; one click counts every matching symbol</li>
@@ -577,7 +577,7 @@
           <div class="vignette">
             <figure class="sheet" style="margin:0">
               <svg viewBox="0 0 760 400" role="img" aria-labelledby="vg-title">
-                <title id="vg-title">A floor plan in pdf2takeoff with a measured wall, a filled room area and eight numbered downlight counts, one flagged for a person to check</title>
+                <title id="vg-title">A floor plan in PlanTally with a measured wall, a filled room area and eight numbered downlight counts, one flagged for a person to check</title>
                 <defs>
                   <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgb(214 225 234)" stroke-width=".6"/></pattern>
                 </defs>
@@ -654,23 +654,13 @@
           <div>
             <p class="eyebrow">AI and accuracy</p>
             <h2 id="ai-title" style="margin-top:1rem">AI proposes. <span class="accent">You decide.</span></h2>
-            <p class="lead">No AI model can count a floor plan reliably on its own yet, so pdf2takeoff never hands you a bare total. AI counting is optional and runs with your own model key. Every item it finds lands on the drawing as a marker you confirm or delete. It works from the command line and AI agents today, and is coming to the browser.</p>
+            <p class="lead">No AI model can count a floor plan reliably on its own yet, so PlanTally never hands you a bare total. AI counting is optional and runs with your own model key. Every item it finds lands on the drawing as a marker you confirm or delete. It works from the command line and AI agents today, and is coming to the browser.</p>
             <div class="figures" style="margin-top:2.5rem">
               <div class="figure"><div class="num">54.3<small>%</small></div><p>of floor plan counts the best published AI model gets exactly right on AECV-Bench.</p></div>
               <div class="figure"><div class="num">75<small>%</small></div><p>right when repeated AI runs agree, and 25% when they disagree. That is why every AI count arrives flagged for you to check.</p></div>
             </div>
             <p class="human"><i aria-hidden="true"></i><span><b>An estimator makes the call.</b> Nothing reaches your quantities without your say.</span></p>
-            <form class="signup" action="https://flowtivity.ai/api/blog/subscribe/" method="post" target="_blank" rel="noopener">
-              <label class="signup-label" for="signupHome">AI counting is coming to the browser. Hear when it lands.</label>
-              <div class="row">
-                <input type="email" id="signupHome" name="email" required autocomplete="email" placeholder="you@company.com.au" />
-                <button class="btn btn-primary" type="submit">Keep me posted</button>
-              </div>
-              <input type="hidden" name="post" value="pdf2takeoff-home" />
-              <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></span>
-              <p class="fine">We announce it in Flowtivity's Friday digest: what's actually useful in AI, one email a week, unsubscribe anytime. Your email goes to Flowtivity; your drawings never leave your computer.</p>
-            </form>
-          </div>
+            </div>
           <ol class="flow-list" aria-label="How AI counting works">
             <li><span class="dot">1</span><div><h3>The model lists what it sees</h3><p>Every door, window and room, each with a position. Bring your own key: OpenRouter, OpenAI, Gemini, or a local model.</p></div></li>
             <li><span class="dot">2</span><div><h3>The engine counts under your rules</h3><p>Presets decide what counts, so totals follow your conventions, not the model's guess.</p></div></li>
@@ -708,8 +698,8 @@
             <div class="works"><span>Claude</span><span>Cursor</span><span>Codex</span><span>Any MCP client</span><span>Node 22.13+</span></div>
           </div>
           <div>
-            <div class="code"><span class="c"># add it to Claude Code</span><br><span class="k">claude mcp add</span> pdf2takeoff -- npx -y github:ajflow/pdf2takeoff mcp</div>
-            <div class="code"><span class="c"># or run a takeoff from the terminal</span><br><span class="k">npx</span> github:ajflow/pdf2takeoff scan plan.pdf --page 1 --at 88,271<br><span class="k">npx</span> github:ajflow/pdf2takeoff export plan.pdf --format xlsx -o takeoff.xlsx</div>
+            <div class="code"><span class="c"># add it to Claude Code</span><br><span class="k">claude mcp add</span> plantally -- npx -y github:kristian-netizen/plantally mcp</div>
+            <div class="code"><span class="c"># or run a takeoff from the terminal</span><br><span class="k">npx</span> github:kristian-netizen/plantally scan plan.pdf --page 1 --at 88,271<br><span class="k">npx</span> github:kristian-netizen/plantally export plan.pdf --format xlsx -o takeoff.xlsx</div>
           </div>
         </div>
       </section>
@@ -722,11 +712,11 @@
           </div>
           <div class="table-wrap">
             <table class="bench">
-              <thead><tr><th>Benchmark</th><th>What it tests</th><th>pdf2takeoff</th><th>For comparison</th></tr></thead>
+              <thead><tr><th>Benchmark</th><th>What it tests</th><th>PlanTally</th><th>For comparison</th></tr></thead>
               <tbody>
-                <tr><td><a class="textlink" href="https://github.com/ajflow/pdf2takeoff/blob/main/docs/research/benchmarks/aecv-bench.md">AECV-Bench</a></td><td>Counting doors, windows and rooms on 120 floor plans</td><td><b>58.5%</b><span class="muted">with opt-in AI (GPT-6.1)</span></td><td><b>54.3%</b><span class="muted">best published model; 57.2% same model, standard prompt</span></td></tr>
-                <tr><td><a class="textlink" href="https://github.com/ajflow/pdf2takeoff/blob/main/docs/research/benchmarks/aec-geometric-bench.md">AEC-Geometric-Bench</a></td><td>Finding walls on 15 construction sheets</td><td><b>0.519</b><span class="muted">wall F1, no AI model, laptop CPU</span></td><td><b>0.287</b><span class="muted">best general AI model</span></td></tr>
-                <tr><td><a class="textlink" href="https://github.com/ajflow/pdf2takeoff/tree/main/bench/scaled-drawing-bench">ScaledDrawingBench</a></td><td>Scaled measurement questions, 200 sheets</td><td><b>99.8%</b><span class="muted">PDFs exported from CAD; 37.3% on degraded scans</span></td><td><span class="muted" style="margin-top:0">No outside scores yet. It is our own open benchmark, and we publish the scan gap.</span></td></tr>
+                <tr><td><a class="textlink" href="https://github.com/kristian-netizen/plantally/blob/main/docs/research/benchmarks/aecv-bench.md">AECV-Bench</a></td><td>Counting doors, windows and rooms on 120 floor plans</td><td><b>58.5%</b><span class="muted">with opt-in AI (GPT-6.1)</span></td><td><b>54.3%</b><span class="muted">best published model; 57.2% same model, standard prompt</span></td></tr>
+                <tr><td><a class="textlink" href="https://github.com/kristian-netizen/plantally/blob/main/docs/research/benchmarks/aec-geometric-bench.md">AEC-Geometric-Bench</a></td><td>Finding walls on 15 construction sheets</td><td><b>0.519</b><span class="muted">wall F1, no AI model, laptop CPU</span></td><td><b>0.287</b><span class="muted">best general AI model</span></td></tr>
+                <tr><td><a class="textlink" href="https://github.com/kristian-netizen/plantally/tree/main/bench/scaled-drawing-bench">ScaledDrawingBench</a></td><td>Scaled measurement questions, 200 sheets</td><td><b>99.8%</b><span class="muted">PDFs exported from CAD; 37.3% on degraded scans</span></td><td><span class="muted" style="margin-top:0">No outside scores yet. It is our own open benchmark, and we publish the scan gap.</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -738,14 +728,14 @@
         <div class="fs-wrap">
           <div class="section-head" style="margin-bottom:2rem"><h2 id="faq-title">Questions estimators ask.</h2><span></span></div>
           <div class="faq">
-            <details open><summary>Is pdf2takeoff really free?</summary><p>Yes. There is no account, no paid tier and no file limit. It is open source under Apache-2.0, built and maintained by Flowtivity.</p></details>
-            <details><summary>Are my drawings uploaded anywhere?</summary><p>No. pdf2takeoff runs in your browser and processes the PDF on your computer. It works offline once loaded. The only exception is the optional AI count, which sends a page image to the model provider you choose, and only when you ask it to.</p></details>
+            <details open><summary>Is PlanTally really free?</summary><p>Yes. There is no account, no paid tier and no file limit. It is open source under Apache-2.0, built and maintained by Flowtivity.</p></details>
+            <details><summary>Are my drawings uploaded anywhere?</summary><p>No. PlanTally runs in your browser and processes the PDF on your computer. It works offline once loaded. The only exception is the optional AI count, which sends a page image to the model provider you choose, and only when you ask it to.</p></details>
             <details><summary>Does it work with Bluebeam Revu?</summary><p>Yes. Markups save into the PDF as standard Line, Polygon and FreeText annotations with their measurements, so they open in Bluebeam Revu and Adobe Acrobat.</p></details>
-            <details><summary>Can AI do my takeoff for me?</summary><p>Not reliably on its own. The best published model gets 54.3% of floor plan counts exactly right. pdf2takeoff uses AI to propose items you confirm, and flags the ones most likely to be wrong.</p></details>
+            <details><summary>Can AI do my takeoff for me?</summary><p>Not reliably on its own. The best published model gets 54.3% of floor plan counts exactly right. PlanTally uses AI to propose items you confirm, and flags the ones most likely to be wrong.</p></details>
             <details><summary>Does it work on scanned drawings?</summary><p>Yes, with care. Scans are read with on-device OCR. Accuracy is lower than on PDFs exported from CAD, and we publish that gap in our benchmarks.</p></details>
             <details><summary>Can I measure a JPG, PNG or screenshot of a plan?</summary><p>Yes. Open or drop any image (PNG, JPEG, iPhone HEIC photos, TIFF, WebP, GIF, BMP, AVIF or SVG), or paste a screenshot with Ctrl+V or ⌘V. Multi-page TIFF scans open as a set, and a scan that states its resolution keeps its paper size, so the printed scale works. Drop several files at once and they open as one set of sheets. An image only has a paper size when the scan states its resolution, so most images are calibrated from a dimension you know. Markups save into a PDF like any other drawing.</p></details>
             <details><summary>Can I open a DXF or DWG file?</summary><p>DXF, yes. It opens as a vector drawing at a standard scale (1:50, 1:100 and so on) worked out from the file’s own units, so you can measure straight away without calibrating, Scan counts blocks such as doors and fittings exactly, and text stays searchable. DWG is a closed format: export a DXF or a PDF from your CAD app first.</p></details>
-            <details><summary>Who makes pdf2takeoff?</summary><p>Flowtivity, an AI consultancy on the Gold Coast, Australia, that builds practical AI tools for construction and other industries.</p></details>
+            <details><summary>Who makes PlanTally?</summary><p>AI Sesh, an Australian AI training company. PlanTally is built on PlanTally, the open-source takeoff engine by Flowtivity on the Gold Coast, and adds pricing: a rate card, waste, markup and GST turned into a bill of quantities and a quote PDF.</p></details>
           </div>
         </div>
       </section>
@@ -760,12 +750,12 @@
       <footer class="fs-foot navy">
         <div class="fs-wrap">
           <div>
-            <a class="brand" href="/">pdf2takeoff</a>
-            <p class="byline">Free, open-source construction takeoff software. Made by <a href="https://flowtivity.ai">Flowtivity</a> on the Gold Coast, Australia.</p>
+            <a class="brand" href="/">PlanTally</a>
+            <p class="byline">Open-source takeoff and pricing for Australian trades, by AI Sesh. Built on <a href="https://github.com/ajflow/pdf2takeoff">pdf2takeoff</a> by Flowtivity (Apache-2.0).</p>
           </div>
           <div><h4>Product</h4><ul><li><a href="/measure-area-on-pdf">Measure area</a></li><li><a href="/set-scale-on-pdf-drawing">Set the scale</a></li><li><a href="/count-symbols-in-pdf-drawing">Count symbols</a></li><li><a href="/compare-drawing-revisions">Compare revisions</a></li><li><a href="/dxf-takeoff">DXF takeoff</a></li><li><a href="/takeoff-from-photos-and-scans">Photos and scans</a></li><li><a href="/mcp-server-construction-takeoff">For AI agents</a></li></ul></div>
-          <div><h4>Proof</h4><ul><li><a href="/takeoff-benchmarks">Benchmarks</a></li><li><a href="/takeoff-without-uploading-drawings">Private, no upload</a></li><li><a href="/free-bluebeam-alternative">Free Bluebeam alternative</a></li><li><a href="https://flowtivity.ai/blog/pdf2takeoff-free-open-source-construction-takeoff/">What AI still gets wrong</a></li><li><a href="https://github.com/ajflow/pdf2takeoff">Source on GitHub</a></li></ul></div>
-          <div><h4>Flowtivity</h4><ul><li><a href="https://flowtivity.ai">flowtivity.ai</a></li><li><a href="https://flowtivity.ai/blog/">Articles</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+          <div><h4>Proof</h4><ul><li><a href="/takeoff-benchmarks">Benchmarks</a></li><li><a href="/takeoff-without-uploading-drawings">Private, no upload</a></li><li><a href="/free-bluebeam-alternative">Free Bluebeam alternative</a></li><li><a href="https://flowtivity.ai/blog/pdf2takeoff-free-open-source-construction-takeoff/">What AI still gets wrong</a></li><li><a href="https://github.com/kristian-netizen/plantally">Source on GitHub</a></li></ul></div>
+          <div><h4>Open source</h4><ul><li><a href="https://github.com/kristian-netizen/plantally">GitHub</a></li><li><a href="https://github.com/ajflow/pdf2takeoff">Built on pdf2takeoff</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
         </div>
       </footer>
     </section>

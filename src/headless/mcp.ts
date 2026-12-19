@@ -23,6 +23,8 @@ import { statSync } from 'node:fs';
 import { markupLength, markupArea, markupPerimeter, markupVolume, markupAngle, defaultLabel, nextId, distPt } from '../engine/geometry.ts';
 import { buildMatrix, toDelimited, xlsxBytes } from '../engine/export.ts';
 import { buildAnnotatedPdf } from '../engine/annotate.ts';
+import { runEstimate, type EstimateRunSpec } from './estimate-run.ts';
+import { measuredQuantities } from '../engine/estimate.ts';
 import { METERS_PER_PT, toMeters, metersPerPtForRatio } from '../engine/units.ts';
 import { findScaleRatio } from '../engine/ocr.ts';
 import { dynamicFill, sheetDoorWidthPx, DOOR_CHECK_MAX_PX } from '../engine/dynamicfill.ts';
@@ -850,6 +852,38 @@ export async function runMcpServer(): Promise<void> {
         writeFileSync(path, '\ufeff' + toDelimited(matrix, format === 'csv' ? ',' : '\t'));
       }
       return text({ path, format, markups: d.markups.length, ...(lines ? { template: t!.id, lines: lines.map(({ label, quantity, unit }) => ({ label, quantity, unit })) } : {}) });
+    },
+  );
+
+  server.registerTool(
+    'quantities',
+    {
+      description:
+        'PlanTally: the measured totals per markup label (m, m2, m3 or each) of an open document, each markup at its own page scale, with the pages it came from and how many items sit on a page with no scale (those are left out). Use the labels here in estimate\'s takeoff.map.',
+      inputSchema: { id: z.string() },
+    },
+    async ({ id }) => {
+      const d = getDoc(id);
+      return text({ quantities: measuredQuantities(d.markups, (m) => d.calibrations.get(m.page)).map((q) => ({ ...q, quantity: round(q.quantity, 3) })) });
+    },
+  );
+
+  server.registerTool(
+    'estimate',
+    {
+      description:
+        'PlanTally: price a takeoff into a bill of quantities and a customer quote, all maths done here in cents (never by the model): each line = quantity (+ waste, pieces rounded up) x rate (+ markup), section subtotals, GST (default 10%), total, deposit. Rates come only from the owner\'s rate card (spec.rates and/or spec.rates_file CSV: code, description, unit, rate, trade, waste_pct) or a rate given on the line; a line with no rate, no quantity or a unit that does not match its rate is returned as not priced and left out of the totals, never guessed. With id, spec.takeoff.map [{label, code, section}] pulls measured totals from that open document (see quantities). Writes estimate.json, boq.xlsx (live formulas), boq.pdf and quote.pdf into out_dir. spec also takes business {name, abn, licence, address, phone, email}, customer, job {name, address, reference, date, valid_days}, lines (manual, allowance or provisional), markup_pct, deposit_pct, assumptions, exclusions, not_in_scope (listed, never priced), questions, terms, quote_detail (lines | sections).',
+      inputSchema: {
+        id: z.string().optional().describe('open document whose markups feed spec.takeoff.map'),
+        spec: z.record(z.string(), z.unknown()).describe('the estimate spec (see description)'),
+        out_dir: z.string().describe('folder for estimate.json, boq.xlsx, boq.pdf, quote.pdf'),
+      },
+    },
+    async ({ id, spec, out_dir }) => {
+      const s = spec as unknown as EstimateRunSpec;
+      const d = id ? getDoc(id) : undefined;
+      const measured = d ? { markups: d.markups, calFor: (m: Markup) => d.calibrations.get(m.page), sheet: basename(d.path) } : undefined;
+      return text(await runEstimate(s, out_dir, measured));
     },
   );
 
